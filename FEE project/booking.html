@@ -1,0 +1,1141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Checkout | Royal Threads</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #1a1a2e;
+            --secondary: #16213e;
+            --accent: #e94560;
+            --light: #f9f9f9;
+            --gold: #d4af37;
+            --text: #333;
+            --border: #e0e0e0;
+            --success: #28a745;
+            --warning: #ffc107;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', sans-serif;
+        }
+        
+        body {
+            background-color: var(--light);
+            color: var(--text);
+            line-height: 1.6;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        /* Header */
+        header {
+            background-color: white;
+            padding: 15px 0;
+            border-bottom: 1px solid var(--border);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+        
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+    display: flex;
+    align-items: center;
+    font-size: 24px;
+    font-weight: bold;
+    color: #333;
+    text-decoration: none;
+    gap: 10px; /* space between logo and text */
+}
+
+.logo-img {
+    width: 50px;       /* adjust size */
+    height: 50px;
+    border-radius: 50%; /* circular */
+    object-fit: cover;
+}
+
+        
+        .logo span {
+            color: var(--gold);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-size: 0.9rem;
+        }
+        
+        .back-link {
+            color: var(--text);
+            text-decoration: none;
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: color 0.3s ease;
+        }
+        
+        .back-link:hover {
+            color: var(--gold);
+        }
+        
+        /* Breadcrumb */
+        .breadcrumb {
+            padding: 20px 0;
+            border-bottom: 1px solid var(--border);
+            background: white;
+        }
+        
+        .breadcrumb-nav {
+            font-size: 0.9rem;
+            color: #666;
+        }
+        
+        .breadcrumb-nav a {
+            color: #666;
+            text-decoration: none;
+        }
+        
+        .breadcrumb-nav a:hover {
+            color: var(--gold);
+        }
+        
+        /* Main Content */
+        .checkout-page {
+            padding: 40px 0;
+        }
+        
+        .page-title {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 30px;
+        }
+        
+        .checkout-content {
+            display: grid;
+            grid-template-columns: 1fr 400px;
+            gap: 40px;
+        }
+        
+        /* Checkout Form */
+        .checkout-form-section {
+            background: white;
+            border-radius: 8px;
+            padding: 30px;
+            margin-bottom: 30px;
+        }
+        
+        .section-title {
+            font-size: 1.3rem;
+            font-weight: 600;
+            color: var(--primary);
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid var(--border);
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        .form-label {
+            display: block;
+            font-size: 0.9rem;
+            font-weight: 500;
+            margin-bottom: 8px;
+            color: var(--primary);
+        }
+        
+        .form-input {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid var(--border);
+            border-radius: 4px;
+            font-size: 0.95rem;
+            transition: border-color 0.3s ease;
+        }
+        
+        .form-input:focus {
+            outline: none;
+            border-color: var(--gold);
+        }
+        
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+        }
+        
+        .form-select {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid var(--border);
+            border-radius: 4px;
+            font-size: 0.95rem;
+            background: white;
+            appearance: none;
+            background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3e%3cpolyline points='6 9 12 15 18 9'%3e%3c/polyline%3e%3c/svg%3e");
+            background-repeat: no-repeat;
+            background-position: right 15px center;
+            background-size: 16px;
+        }
+        
+        .form-select:focus {
+            outline: none;
+            border-color: var(--gold);
+        }
+        
+        /* Payment Methods */
+        .payment-methods {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+        
+        .payment-method {
+            display: flex;
+            align-items: center;
+            padding: 15px;
+            border: 1px solid var(--border);
+            border-radius: 4px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .payment-method.selected {
+            border-color: var(--gold);
+            background-color: rgba(212, 175, 55, 0.05);
+        }
+        
+        .payment-method input {
+            margin-right: 10px;
+        }
+        
+        .payment-method-label {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: 500;
+        }
+        
+        .payment-icon {
+            width: 40px;
+            height: 24px;
+            background: var(--light);
+            border-radius: 3px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.8rem;
+            color: #666;
+        }
+        
+        /* ID Proof Upload */
+        .id-proof-section {
+            background: white;
+            border-radius: 8px;
+            padding: 30px;
+            margin-bottom: 30px;
+        }
+        
+        .upload-area {
+            border: 2px dashed var(--border);
+            border-radius: 8px;
+            padding: 30px;
+            text-align: center;
+            margin-bottom: 20px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .upload-area:hover {
+            border-color: var(--gold);
+        }
+        
+        .upload-icon {
+            font-size: 2.5rem;
+            color: #ddd;
+            margin-bottom: 15px;
+        }
+        
+        .upload-text {
+            color: #666;
+            margin-bottom: 5px;
+        }
+        
+        .upload-subtext {
+            font-size: 0.85rem;
+            color: #999;
+        }
+        
+        .uploaded-file {
+            display: flex;
+            align-items: center;
+            padding: 15px;
+            background: var(--light);
+            border-radius: 4px;
+            margin-bottom: 15px;
+        }
+        
+        .file-icon {
+            margin-right: 10px;
+            color: var(--primary);
+        }
+        
+        .file-info {
+            flex: 1;
+        }
+        
+        .file-name {
+            font-weight: 500;
+            margin-bottom: 3px;
+        }
+        
+        .file-size {
+            font-size: 0.8rem;
+            color: #666;
+        }
+        
+        .remove-file {
+            color: var(--accent);
+            cursor: pointer;
+        }
+        
+        .accepted-formats {
+            font-size: 0.85rem;
+            color: #666;
+            margin-top: 10px;
+        }
+        
+        /* Order Summary */
+        .order-summary {
+            background: white;
+            border-radius: 8px;
+            padding: 25px;
+            height: fit-content;
+            position: sticky;
+            top: 120px;
+        }
+        
+        .summary-title {
+            font-size: 1.3rem;
+            font-weight: 600;
+            color: var(--primary);
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid var(--border);
+        }
+        
+        .summary-items {
+            margin-bottom: 20px;
+        }
+        
+        .summary-item {
+            display: flex;
+            margin-bottom: 15px;
+        }
+        
+        .summary-item-image {
+            width: 60px;
+            height: 80px;
+            object-fit: cover;
+            border-radius: 4px;
+            margin-right: 15px;
+        }
+        
+        .summary-item-details {
+            flex: 1;
+        }
+        
+        .summary-item-title {
+            font-size: 0.9rem;
+            font-weight: 500;
+            margin-bottom: 5px;
+        }
+        
+        .summary-item-info {
+            font-size: 0.8rem;
+            color: #666;
+        }
+        
+        .summary-item-price {
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+        
+        .summary-row {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 12px;
+            font-size: 0.95rem;
+        }
+        
+        .summary-row.total {
+            font-size: 1.1rem;
+            font-weight: 600;
+            padding-top: 15px;
+            border-top: 1px solid var(--border);
+            margin-top: 20px;
+            margin-bottom: 25px;
+        }
+        
+        .place-order-btn {
+            width: 100%;
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 15px;
+            border-radius: 6px;
+            font-weight: 600;
+            cursor: pointer;
+            font-size: 1rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            transition: background 0.3s ease;
+            margin-bottom: 15px;
+        }
+        
+        .place-order-btn:hover {
+            background: var(--secondary);
+        }
+        
+        .security-info {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 15px;
+            background: #f8f9fa;
+            border-radius: 6px;
+            margin-top: 20px;
+            font-size: 0.85rem;
+            color: #666;
+        }
+        
+        .security-info i {
+            color: var(--success);
+        }
+        
+        /* Form Steps */
+        .form-steps {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 30px;
+            position: relative;
+        }
+        
+        .form-steps::before {
+            content: '';
+            position: absolute;
+            top: 20px;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background: var(--border);
+            z-index: 1;
+        }
+        
+        .step {
+            position: relative;
+            z-index: 2;
+            text-align: center;
+            width: 33.33%;
+        }
+        
+        .step-number {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: white;
+            border: 2px solid var(--border);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 10px;
+            font-weight: 600;
+            color: #666;
+        }
+        
+        .step.active .step-number {
+            background: var(--gold);
+            border-color: var(--gold);
+            color: white;
+        }
+        
+        .step.completed .step-number {
+            background: var(--success);
+            border-color: var(--success);
+            color: white;
+        }
+        
+        .step.completed .step-number::after {
+            content: '✓';
+        }
+        
+        .step-label {
+            font-size: 0.85rem;
+            color: #666;
+        }
+        
+        .step.active .step-label {
+            color: var(--primary);
+            font-weight: 500;
+        }
+        
+        /* Mobile Styles */
+        @media (max-width: 1024px) {
+            .checkout-content {
+                grid-template-columns: 1fr;
+            }
+            
+            .order-summary {
+                position: static;
+                margin-top: 30px;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+            
+            .form-steps {
+                flex-direction: column;
+                gap: 20px;
+            }
+            
+            .form-steps::before {
+                display: none;
+            }
+            
+            .step {
+                width: 100%;
+                display: flex;
+                align-items: center;
+                text-align: left;
+            }
+            
+            .step-number {
+                margin: 0 15px 0 0;
+            }
+        }
+    </style>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Header -->
+    <header>
+    <div class="container header-container">
+        <!-- Logo with Image + Text -->
+        <a href="home.html" class="logo">
+            <img src="PHOTO-2025-08-31-11-15-45.jpg" alt="Royal Threads Logo" class="logo-img">
+            Royal <span>Threads</span>
+        </a>
+
+        <!-- Back to Cart link -->
+        <a href="cart.html" class="back-link">
+            <i class="fas fa-arrow-left"></i>
+            Back to Cart
+        </a>
+    </div>
+</header>
+
+
+    <!-- Breadcrumb -->
+    <div class="breadcrumb">
+        <div class="container">
+            <nav class="breadcrumb-nav">
+                <a href="home.html">Home</a> / <a href="collections.html">Collections</a> / <a href="cart.html">Cart</a> / Checkout
+            </nav>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="container">
+        <div class="checkout-page">
+            <h1 class="page-title">Checkout</h1>
+            
+            <!-- Form Steps -->
+            <div class="form-steps">
+                <div class="step active" id="step1">
+                    <div class="step-number">1</div>
+                    <div class="step-label">Delivery Details</div>
+                </div>
+                <div class="step" id="step2">
+                    <div class="step-number">2</div>
+                    <div class="step-label">Payment Method</div>
+                </div>
+                <div class="step" id="step3">
+                    <div class="step-number">3</div>
+                    <div class="step-label">ID Verification</div>
+                </div>
+            </div>
+            
+            <div class="checkout-content">
+                <div class="checkout-form">
+                    <!-- Delivery Details Form -->
+                    <div class="checkout-form-section" id="deliverySection">
+                        <h2 class="section-title">Delivery Details</h2>
+                        
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label class="form-label">First Name</label>
+                                <input type="text" class="form-input" id="firstName" required>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">Last Name</label>
+                                <input type="text" class="form-input" id="lastName" required>
+                            </div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label class="form-label">Email Address</label>
+                            <input type="email" class="form-input" id="email" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label class="form-label">Phone Number</label>
+                            <input type="tel" class="form-input" id="phone" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label class="form-label">Delivery Address</label>
+                            <input type="text" class="form-input" id="address" placeholder="Street address" required>
+                        </div>
+                        
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label class="form-label">City</label>
+                                <input type="text" class="form-input" id="city" required>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">State</label>
+                                <select class="form-select" id="state" required>
+    <option value="">Select State/UT</option>
+    
+    <!-- States -->
+    <option value="Andhra Pradesh">Andhra Pradesh</option>
+    <option value="Arunachal Pradesh">Arunachal Pradesh</option>
+    <option value="Assam">Assam</option>
+    <option value="Bihar">Bihar</option>
+    <option value="Chhattisgarh">Chhattisgarh</option>
+    <option value="Goa">Goa</option>
+    <option value="Gujarat">Gujarat</option>
+    <option value="Haryana">Haryana</option>
+    <option value="Himachal Pradesh">Himachal Pradesh</option>
+    <option value="Jharkhand">Jharkhand</option>
+    <option value="Karnataka">Karnataka</option>
+    <option value="Kerala">Kerala</option>
+    <option value="Madhya Pradesh">Madhya Pradesh</option>
+    <option value="Maharashtra">Maharashtra</option>
+    <option value="Manipur">Manipur</option>
+    <option value="Meghalaya">Meghalaya</option>
+    <option value="Mizoram">Mizoram</option>
+    <option value="Nagaland">Nagaland</option>
+    <option value="Odisha">Odisha</option>
+    <option value="Punjab">Punjab</option>
+    <option value="Rajasthan">Rajasthan</option>
+    <option value="Sikkim">Sikkim</option>
+    <option value="Tamil Nadu">Tamil Nadu</option>
+    <option value="Telangana">Telangana</option>
+    <option value="Tripura">Tripura</option>
+    <option value="Uttar Pradesh">Uttar Pradesh</option>
+    <option value="Uttarakhand">Uttarakhand</option>
+    <option value="West Bengal">West Bengal</option>
+    
+    <!-- Union Territories -->
+    <option value="Andaman and Nicobar Islands">Andaman and Nicobar Islands</option>
+    <option value="Chandigarh">Chandigarh</option>
+    <option value="Dadra and Nagar Haveli and Daman and Diu">Dadra and Nagar Haveli and Daman and Diu</option>
+    <option value="Delhi">Delhi</option>
+    <option value="Jammu and Kashmir">Jammu and Kashmir</option>
+    <option value="Ladakh">Ladakh</option>
+    <option value="Lakshadweep">Lakshadweep</option>
+    <option value="Puducherry">Puducherry</option>
+</select>
+
+                            </div>
+                        </div>
+                        
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label class="form-label">PIN Code</label>
+                                <input type="text" class="form-input" id="pincode" required>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">Delivery Date</label>
+                                <input type="date" class="form-input" id="deliveryDate" required>
+                            </div>
+                        </div>
+                        
+                        <button class="place-order-btn" onclick="nextStep(2)">Continue to Payment</button>
+                    </div>
+                    
+                    <!-- Payment Method Form -->
+                    <div class="checkout-form-section" id="paymentSection" style="display: none;">
+                        <h2 class="section-title">Payment Method</h2>
+                        
+                        <div class="payment-methods">
+                            <label class="payment-method selected" onclick="selectPayment('card')">
+                                <input type="radio" name="paymentMethod" value="card" checked>
+                                <div class="payment-method-label">
+                                    <div class="payment-icon">💳</div>
+                                    Credit/Debit Card
+                                </div>
+                            </label>
+                            
+                            <label class="payment-method" onclick="selectPayment('upi')">
+                                <input type="radio" name="paymentMethod" value="upi">
+                                <div class="payment-method-label">
+                                    <div class="payment-icon">📱</div>
+                                    UPI
+                                </div>
+                            </label>
+                            
+                            <label class="payment-method" onclick="selectPayment('netbanking')">
+                                <input type="radio" name="paymentMethod" value="netbanking">
+                                <div class="payment-method-label">
+                                    <div class="payment-icon">🏦</div>
+                                    Net Banking
+                                </div>
+                            </label>
+                            
+                            <label class="payment-method" onclick="selectPayment('cod')">
+                                <input type="radio" name="paymentMethod" value="cod">
+                                <div class="payment-method-label">
+                                    <div class="payment-icon">💰</div>
+                                    Cash on Delivery
+                                </div>
+                            </label>
+                        </div>
+                        
+                        <!-- Card Payment Form -->
+                        <div id="cardPaymentForm">
+                            <div class="form-group">
+                                <label class="form-label">Card Number</label>
+                                <input type="text" class="form-input" placeholder="1234 5678 9012 3456" maxlength="19">
+                            </div>
+                            
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label class="form-label">Expiry Date</label>
+                                    <input type="text" class="form-input" placeholder="MM/YY">
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label">CVV</label>
+                                    <input type="text" class="form-input" placeholder="123" maxlength="3">
+                                </div>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label class="form-label">Cardholder Name</label>
+                                <input type="text" class="form-input" placeholder="John Doe">
+                            </div>
+                        </div>
+                        
+                        <!-- UPI Payment Form -->
+                        <div id="upiPaymentForm" style="display: none;">
+                            <div class="form-group">
+                                <label class="form-label">UPI ID</label>
+                                <input type="text" class="form-input" placeholder="yourname@upi">
+                            </div>
+                        </div>
+                        
+                        <!-- Net Banking Form -->
+                        <div id="netbankingForm" style="display: none;">
+                            <div class="form-group">
+                                <label class="form-label">Select Bank</label>
+                                <select class="form-select">
+                                    <option value="">Select your bank</option>
+                                    <option value="sbi">State Bank of India</option>
+                                    <option value="hdfc">HDFC Bank</option>
+                                    <option value="icici">ICICI Bank</option>
+                                    <option value="axis">Axis Bank</option>
+                                    <option value="kotak">Kotak Mahindra Bank</option>
+                                </select>
+                            </div>
+                        </div>
+                        
+                        <!-- COD Notice -->
+                        <div id="codNotice" style="display: none;">
+                            <div style="background: #fff3cd; color: #856404; padding: 15px; border-radius: 4px; margin-bottom: 20px;">
+                                <i class="fas fa-exclamation-circle"></i> 
+                                For cash on delivery, a refundable security deposit is required upfront via digital payment.
+                            </div>
+                        </div>
+                        
+                        <div class="form-row">
+                            <button class="place-order-btn" style="background: #666;" onclick="prevStep(1)">Back</button>
+                            <button class="place-order-btn" onclick="nextStep(3)">Continue to Verification</button>
+                        </div>
+                    </div>
+                    
+                    <!-- ID Verification Form -->
+                    <div class="checkout-form-section" id="verificationSection" style="display: none;">
+                        <h2 class="section-title">ID Verification</h2>
+                        
+                        <p style="margin-bottom: 20px; color: #666;">
+                            For security and to prevent fraud, we require a government-issued ID proof. 
+                            This is mandatory for all rental orders.
+                        </p>
+                        
+                        <div class="id-proof-section">
+                            <div class="upload-area" id="uploadArea" onclick="document.getElementById('idFile').click()">
+                                <div class="upload-icon">
+                                    <i class="fas fa-cloud-upload-alt"></i>
+                                </div>
+                                <div class="upload-text">Upload your ID Proof</div>
+                                <div class="upload-subtext">Click or drag file to upload</div>
+                            </div>
+                            
+                            <input type="file" id="idFile" style="display: none;" accept=".jpg,.jpeg,.png,.pdf" onchange="handleFileSelect(event)">
+                            
+                            <div id="uploadedFileContainer" style="display: none;">
+                                <div class="uploaded-file">
+                                    <div class="file-icon">
+                                        <i class="fas fa-file-pdf"></i>
+                                    </div>
+                                    <div class="file-info">
+                                        <div class="file-name" id="fileName">ID_Proof.pdf</div>
+                                        <div class="file-size" id="fileSize">2.4 MB</div>
+                                    </div>
+                                    <div class="remove-file" onclick="removeFile()">
+                                        <i class="fas fa-times"></i>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="accepted-formats">
+                                <strong>Accepted formats:</strong> JPG, PNG, PDF (Max 5MB)
+                            </div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label class="form-label">ID Type</label>
+                            <select class="form-select" id="idType" required>
+                                <option value="">Select ID Type</option>
+                                <option value="aadhaar">Aadhaar Card</option>
+                                <option value="pan">PAN Card</option>
+                                <option value="driving">Driving License</option>
+                                <option value="passport">Passport</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label class="form-label">ID Number</label>
+                            <input type="text" class="form-input" id="idNumber" required>
+                        </div>
+                        
+                        <div class="form-row">
+                            <button class="place-order-btn" style="background: #666;" onclick="prevStep(2)">Back</button>
+                            <button class="place-order-btn" onclick="placeOrder()">Place Order</button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Order Summary -->
+                <div class="order-summary">
+                    <h3 class="summary-title">Order Summary</h3>
+                    
+                    <div class="summary-items">
+                        <div class="summary-item">
+                            <img src="https://imgs-aashniandco.gumlet.io/pub/media/catalog/product/cache/9306e52ccddca80c1fb471fb66a6193f/b/u/buy_silver_zardozi_embroidered_lehenga_set_by_matsya-matdec24d11489-_2_.jpg" class="summary-item-image">
+                            <div class="summary-item-details">
+                                <div class="summary-item-title">Silver Embroidered Lehenga Set</div>
+                                <div class="summary-item-info">Size: M • 4 days rental</div>
+                            </div>
+                            <div class="summary-item-price">₹9,999</div>
+                        </div>
+                        
+                        
+                    </div>
+                    
+                    <div class="summary-row">
+                        <span>Subtotal (4 days):</span>
+                        <span>₹14,998</span>
+                    </div>
+                    <div class="summary-row">
+                        <span>Security Deposit:</span>
+                        <span>₹2,999</span>
+                    </div>
+                    <div class="summary-row">
+                        <span>Delivery:</span>
+                        <span style="color: var(--success);">FREE</span>
+                    </div>
+                    <div class="summary-row total">
+                        <span>Total Amount:</span>
+                        <span>₹17,997</span>
+                    </div>
+                    
+                    <div class="security-info">
+                        <i class="fas fa-shield-alt"></i>
+                        <span>Secure checkout with 256-bit SSL encryption</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let currentStep = 1;
+        let selectedPaymentMethod = 'card';
+        let uploadedFile = null;
+        
+        // Initialize date input with tomorrow's date as minimum
+        document.addEventListener('DOMContentLoaded', function() {
+            const tomorrow = new Date();
+            tomorrow.setDate(tomorrow.getDate() + 1);
+            const formattedDate = tomorrow.toISOString().split('T')[0];
+            document.getElementById('deliveryDate').min = formattedDate;
+            
+            // Set default delivery date to 2 days from now
+            const defaultDate = new Date();
+            defaultDate.setDate(defaultDate.getDate() + 2);
+            const formattedDefaultDate = defaultDate.toISOString().split('T')[0];
+            document.getElementById('deliveryDate').value = formattedDefaultDate;
+        });
+        
+        // Navigate to next step
+        function nextStep(step) {
+            // Validate current step before proceeding
+            if (currentStep === 1 && !validateDeliveryDetails()) {
+                showNotification('Please fill all required delivery details', 'error');
+                return;
+            }
+            
+            if (currentStep === 2 && !validatePaymentDetails()) {
+                showNotification('Please complete payment information', 'error');
+                return;
+            }
+            
+            document.getElementById('step' + currentStep).classList.remove('active');
+            document.getElementById('step' + currentStep).classList.add('completed');
+            
+            currentStep = step;
+            
+            document.getElementById('step' + currentStep).classList.add('active');
+            
+            // Hide all sections
+            document.getElementById('deliverySection').style.display = 'none';
+            document.getElementById('paymentSection').style.display = 'none';
+            document.getElementById('verificationSection').style.display = 'none';
+            
+            // Show current section
+            if (currentStep === 1) {
+                document.getElementById('deliverySection').style.display = 'block';
+            } else if (currentStep === 2) {
+                document.getElementById('paymentSection').style.display = 'block';
+            } else if (currentStep === 3) {
+                document.getElementById('verificationSection').style.display = 'block';
+            }
+        }
+        
+        // Navigate to previous step
+        function prevStep(step) {
+            document.getElementById('step' + currentStep).classList.remove('active');
+            
+            currentStep = step;
+            
+            document.getElementById('step' + currentStep).classList.add('active');
+            
+            // Hide all sections
+            document.getElementById('deliverySection').style.display = 'none';
+            document.getElementById('paymentSection').style.display = 'none';
+            document.getElementById('verificationSection').style.display = 'none';
+            
+            // Show current section
+            if (currentStep === 1) {
+                document.getElementById('deliverySection').style.display = 'block';
+            } else if (currentStep === 2) {
+                document.getElementById('paymentSection').style.display = 'block';
+            } else if (currentStep === 3) {
+                document.getElementById('verificationSection').style.display = 'block';
+            }
+        }
+        
+        // Select payment method
+        function selectPayment(method) {
+            selectedPaymentMethod = method;
+            
+            // Update UI
+            document.querySelectorAll('.payment-method').forEach(el => {
+                el.classList.remove('selected');
+            });
+            event.currentTarget.classList.add('selected');
+            
+            // Show appropriate form
+            document.getElementById('cardPaymentForm').style.display = 'none';
+            document.getElementById('upiPaymentForm').style.display = 'none';
+            document.getElementById('netbankingForm').style.display = 'none';
+            document.getElementById('codNotice').style.display = 'none';
+            
+            if (method === 'card') {
+                document.getElementById('cardPaymentForm').style.display = 'block';
+            } else if (method === 'upi') {
+                document.getElementById('upiPaymentForm').style.display = 'block';
+            } else if (method === 'netbanking') {
+                document.getElementById('netbankingForm').style.display = 'block';
+            } else if (method === 'cod') {
+                document.getElementById('codNotice').style.display = 'block';
+            }
+        }
+        
+        // Handle file selection for ID proof
+        function handleFileSelect(event) {
+            const file = event.target.files[0];
+            if (file) {
+                // Check file size (max 5MB)
+                if (file.size > 5 * 1024 * 1024) {
+                    showNotification('File size exceeds 5MB limit', 'error');
+                    return;
+                }
+                
+                // Check file type
+                const validTypes = ['image/jpeg', 'image/png', 'application/pdf'];
+                if (!validTypes.includes(file.type)) {
+                    showNotification('Please select a JPG, PNG, or PDF file', 'error');
+                    return;
+                }
+                
+                uploadedFile = file;
+                
+                // Update UI
+                document.getElementById('fileName').textContent = file.name;
+                document.getElementById('fileSize').textContent = formatFileSize(file.size);
+                document.getElementById('uploadedFileContainer').style.display = 'block';
+                document.getElementById('uploadArea').style.display = 'none';
+                
+                showNotification('File uploaded successfully');
+            }
+        }
+        
+        // Remove uploaded file
+        function removeFile() {
+            uploadedFile = null;
+            document.getElementById('idFile').value = '';
+            document.getElementById('uploadedFileContainer').style.display = 'none';
+            document.getElementById('uploadArea').style.display = 'block';
+        }
+        
+        // Format file size
+        function formatFileSize(bytes) {
+            if (bytes < 1024) return bytes + ' bytes';
+            else if (bytes < 1048576) return (bytes / 1024).toFixed(1) + ' KB';
+            else return (bytes / 1048576).toFixed(1) + ' MB';
+        }
+        
+        // Validate delivery details
+        function validateDeliveryDetails() {
+            const requiredFields = ['firstName', 'lastName', 'email', 'phone', 'address', 'city', 'state', 'pincode'];
+            
+            for (const field of requiredFields) {
+                const value = document.getElementById(field).value.trim();
+                if (!value) return false;
+            }
+            
+            // Validate email format
+            const email = document.getElementById('email').value;
+            const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            if (!emailRegex.test(email)) return false;
+            
+            // Validate phone number (Indian format)
+            const phone = document.getElementById('phone').value;
+            const phoneRegex = /^[6-9]\d{9}$/;
+            if (!phoneRegex.test(phone.replace(/\D/g, ''))) return false;
+            
+            return true;
+        }
+        
+        // Validate payment details
+        function validatePaymentDetails() {
+            if (selectedPaymentMethod === 'card') {
+                // Validate card details would go here
+                return true;
+            }
+            
+            return true;
+        }
+        
+        // Place order
+        function placeOrder() {
+            // Validate ID verification
+            if (!uploadedFile) {
+                showNotification('Please upload your ID proof', 'error');
+                return;
+            }
+            
+            const idType = document.getElementById('idType').value;
+            const idNumber = document.getElementById('idNumber').value.trim();
+            
+            if (!idType || !idNumber) {
+                showNotification('Please complete ID verification details', 'error');
+                return;
+            }
+            
+            // In a real application, you would submit the form data to your server here
+            showNotification('Order placed successfully! Redirecting...');
+            
+            // Simulate redirect to order confirmation page
+            setTimeout(() => {
+                alert('Order successfully placed! In a real application, you would be redirected to an order confirmation page.');
+                // window.location.href = 'order-confirmation.html';
+            }, 2000);
+        }
+        
+        // Show notification
+        function showNotification(message, type = 'success') {
+            const notification = document.createElement('div');
+            notification.style.cssText = `
+                position: fixed;
+                top: 20px;
+                right: 20px;
+                background: ${type === 'error' ? 'var(--accent)' : 'var(--success)'};
+                color: white;
+                padding: 12px 20px;
+                border-radius: 4px;
+                box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+                z-index: 3000;
+                font-size: 0.9rem;
+                animation: slideIn 0.3s ease;
+            `;
+            notification.textContent = message;
+            
+            document.body.appendChild(notification);
+            
+            setTimeout(() => {
+                notification.style.animation = 'slideOut 0.3s ease forwards';
+                setTimeout(() => notification.remove(), 300);
+            }, 3000);
+        }
+        
+        // Add CSS animations
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes slideIn {
+                from { transform: translateX(100%); opacity: 0; }
+                to { transform: translateX(0); opacity: 1; }
+            }
+            
+            @keyframes slideOut {
+                from { transform: translateX(0); opacity: 1; }
+                to { transform: translateX(100%); opacity: 0; }
+            }
+        `;
+        document.head.appendChild(style);
+    </script>
+</body>
+</html>

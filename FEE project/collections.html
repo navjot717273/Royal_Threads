@@ -1,0 +1,1168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Collections | Royal Threads</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #1a1a2e;
+            --secondary: #16213e;
+            --accent: #e94560;
+            --light: #f9f9f9;
+            --gold: #d4af37;
+            --text: #333;
+            --border: #e0e0e0;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', sans-serif;
+        }
+        
+        body {
+            background-color: white;
+            color: var(--text);
+            line-height: 1.6;
+        }
+        
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        /* Header */
+        header {
+            background-color: white;
+            padding: 15px 0;
+            border-bottom: 1px solid var(--border);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+        
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+       .logo {
+    display: flex;
+    align-items: center;
+    font-size: 24px;
+    font-weight: bold;
+    color: #333;
+    text-decoration: none;
+    gap: 10px; /* spacing between logo and text */
+}
+
+.logo-img {
+    width: 50px;       /* adjust as needed */
+    height: 50px;
+    border-radius: 50%; /* makes it circular */
+    object-fit: cover;
+}
+
+        
+        .logo span {
+            color: var(--gold);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-size: 0.9rem;
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+            align-items: center;
+            gap: 40px;
+        }
+        
+        nav ul li a {
+            color: var(--text);
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            transition: color 0.3s ease;
+        }
+        
+        nav ul li a:hover,
+        nav ul li a.active {
+            color: var(--gold);
+        }
+        
+        .header-actions {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+        
+        .search-icon, .cart-icon, .profile-icon {
+            font-size: 1.1rem;
+            color: var(--text);
+            cursor: pointer;
+            transition: color 0.3s ease;
+        }
+        
+        .search-icon:hover, .cart-icon:hover, .profile-icon:hover {
+            color: var(--gold);
+        }
+        
+        .cart-icon {
+            position: relative;
+        }
+        
+        .cart-count {
+            position: absolute;
+            top: -8px;
+            right: -8px;
+            background: var(--accent);
+            color: white;
+            border-radius: 50%;
+            width: 18px;
+            height: 18px;
+            font-size: 0.7rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+        }
+        
+        .offers-btn {
+            background: var(--gold);
+            color: var(--primary);
+            padding: 8px 16px;
+            border: none;
+            border-radius: 4px;
+            font-weight: 600;
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+        
+        /* Breadcrumb */
+        .breadcrumb {
+            padding: 20px 0;
+            border-bottom: 1px solid var(--border);
+        }
+        
+        .breadcrumb-nav {
+            font-size: 0.9rem;
+            color: #666;
+        }
+        
+        .breadcrumb-nav a {
+            color: #666;
+            text-decoration: none;
+        }
+        
+        .breadcrumb-nav a:hover {
+            color: var(--gold);
+        }
+        
+        /* Main Content */
+        .collections-page {
+            display: flex;
+            gap: 40px;
+            padding: 30px 0;
+        }
+        
+        /* Filters Sidebar */
+        .filters-sidebar {
+            flex: 0 0 250px;
+        }
+        
+        .filters-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+        }
+        
+        .filters-title {
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: var(--text);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        
+        .clear-all {
+            color: var(--accent);
+            text-decoration: none;
+            font-size: 0.9rem;
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        
+        .clear-all:hover {
+            text-decoration: underline;
+        }
+        
+        .filter-group {
+            margin-bottom: 35px;
+        }
+        
+        .filter-group-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            cursor: pointer;
+            margin-bottom: 15px;
+            padding-bottom: 8px;
+            border-bottom: 1px solid var(--border);
+        }
+        
+        .filter-group-title {
+            font-size: 1rem;
+            font-weight: 600;
+            color: var(--text);
+        }
+        
+        .filter-toggle {
+            font-size: 0.9rem;
+            color: #666;
+            transition: transform 0.3s ease;
+        }
+        
+        .filter-group.collapsed .filter-toggle {
+            transform: rotate(180deg);
+        }
+        
+        .filter-options {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+        
+        .filter-group.collapsed .filter-options {
+            display: none;
+        }
+        
+        .filter-option {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        
+        .filter-option input[type="checkbox"] {
+            width: 18px;
+            height: 18px;
+            accent-color: var(--gold);
+            cursor: pointer;
+        }
+        
+        .filter-option label {
+            font-size: 0.9rem;
+            color: #666;
+            cursor: pointer;
+            user-select: none;
+        }
+        
+        .filter-option.selected label {
+            color: var(--text);
+            font-weight: 500;
+        }
+        
+        .price-range {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-top: 15px;
+        }
+        
+        .price-input {
+            width: 80px;
+            padding: 8px 10px;
+            border: 1px solid var(--border);
+            border-radius: 4px;
+            font-size: 0.9rem;
+            text-align: center;
+        }
+        
+        .price-input:focus {
+            outline: none;
+            border-color: var(--gold);
+        }
+        
+        /* Products Section */
+        .products-section {
+            flex: 1;
+        }
+        
+        .products-header {
+            display: flex;
+            justify-content: flex-end;
+            align-items: center;
+            margin-bottom: 30px;
+        }
+        
+        .sort-dropdown {
+            position: relative;
+        }
+        
+        .sort-select {
+            padding: 8px 35px 8px 15px;
+            border: 1px solid var(--border);
+            border-radius: 4px;
+            background: white;
+            font-size: 0.9rem;
+            cursor: pointer;
+            appearance: none;
+            min-width: 150px;
+        }
+        
+        .sort-select:focus {
+            outline: none;
+            border-color: var(--gold);
+        }
+        
+        .sort-dropdown::after {
+            content: '\f107';
+            font-family: 'Font Awesome 6 Free';
+            font-weight: 900;
+            position: absolute;
+            right: 12px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #666;
+            pointer-events: none;
+        }
+        
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 30px;
+        }
+        
+        .product-card {
+            background: white;
+            transition: transform 0.3s ease;
+        }
+        
+        .product-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .product-image {
+            position: relative;
+            width: 100%;
+            height: 400px;
+            overflow: hidden;
+            border-radius: 8px;
+            margin-bottom: 15px;
+        }
+        
+        .product-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.3s ease;
+        }
+        
+        .product-card:hover .product-image img {
+            transform: scale(1.02);
+        }
+        
+        .wishlist-btn {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: white;
+            border: none;
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+        
+        .wishlist-btn:hover {
+            background: var(--accent);
+            color: white;
+        }
+        
+        .wishlist-btn.active {
+            background: var(--accent);
+            color: white;
+        }
+        
+        .product-info {
+            padding: 0 5px;
+        }
+        
+        .product-category {
+            font-size: 0.85rem;
+            color: #666;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 8px;
+        }
+        
+        .product-title {
+            font-size: 1rem;
+            font-weight: 500;
+            color: var(--text);
+            margin-bottom: 12px;
+            line-height: 1.4;
+        }
+        
+        .product-pricing {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 15px;
+        }
+        
+        .rental-price {
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: var(--text);
+        }
+        
+        .rent-btn {
+            width: 100%;
+            background: transparent;
+            color: var(--text);
+            border: 1px solid var(--border);
+            padding: 12px 20px;
+            border-radius: 4px;
+            font-size: 0.9rem;
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .rent-btn:hover {
+            background: var(--text);
+            color: white;
+        }
+        
+        /* Mobile Styles */
+        @media (max-width: 1024px) {
+            .collections-page {
+                flex-direction: column;
+            }
+            
+            .filters-sidebar {
+                flex: none;
+                width: 100%;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            nav ul {
+                display: none;
+            }
+            
+            .products-grid {
+                grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+                gap: 20px;
+            }
+            
+            .container {
+                padding: 0 15px;
+            }
+        }
+    </style>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Header -->
+  <header>
+    <div class="container header-container">
+        <!-- Logo with Image + Text -->
+        <a href="home.html" class="logo">
+            <img src="PHOTO-2025-08-31-11-15-45.jpg" alt="Royal Threads Logo" class="logo-img">
+            Royal <span>Threads</span>
+        </a>
+
+        <nav>
+            <ul>
+                <li><a href="login.html">LOGIN</a></li>
+                <li><a href="home.html">HOME</a></li>
+                <li><a href="#" class="active">COLLECTIONS</a></li>
+            </ul>
+        </nav>
+
+        <div class="header-actions">
+            <a href="cart.html" class="cart-icon" id="cartLink">
+                <i class="fas fa-shopping-bag"></i>
+                <span class="cart-count" id="cartCount">0</span>
+            </a>
+        </div>
+    </div>
+</header>
+
+
+    <!-- Breadcrumb -->
+    <div class="breadcrumb">
+        <div class="container">
+            <nav class="breadcrumb-nav">
+                <a href="home.html">Home</a> / Collections
+            </nav>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="container">
+        <div class="collections-page">
+            <!-- Filters Sidebar -->
+            <aside class="filters-sidebar">
+                <div class="filters-header">
+                    <h3 class="filters-title">Filters</h3>
+                    <a href="#" class="clear-all" onclick="clearAllFilters()">CLEAR ALL</a>
+                </div>
+                
+                <div class="filter-group" id="genderFilter">
+                    <div class="filter-group-header" onclick="toggleFilterGroup('genderFilter')">
+                        <h4 class="filter-group-title">Gender</h4>
+                        <i class="fas fa-minus filter-toggle"></i>
+                    </div>
+                    <div class="filter-options">
+                        <div class="filter-option">
+                            <input type="checkbox" id="gender-all" value="all" checked>
+                            <label for="gender-all">All</label>
+                        </div>
+                        <div class="filter-option">
+                            <input type="checkbox" id="gender-men" value="men">
+                            <label for="gender-men">Men</label>
+                        </div>
+                        <div class="filter-option selected">
+                            <input type="checkbox" id="gender-women" value="women" checked>
+                            <label for="gender-women">Women</label>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="filter-group" id="typeFilter">
+                    <div class="filter-group-header" onclick="toggleFilterGroup('typeFilter')">
+                        <h4 class="filter-group-title">Type</h4>
+                        <i class="fas fa-plus filter-toggle"></i>
+                    </div>
+                    <div class="filter-options">
+                        <div class="filter-option">
+                            <input type="checkbox" id="type-lehenga" value="lehenga">
+                            <label for="type-lehenga">Lehenga</label>
+                        </div>
+                        <div class="filter-option">
+                            <input type="checkbox" id="type-gown" value="gown">
+                            <label for="type-gown">Gown</label>
+                        </div>
+                        <div class="filter-option">
+                            <input type="checkbox" id="type-sherwani" value="sherwani">
+                            <label for="type-sherwani">Sherwani</label>
+                        </div>
+                        <div class="filter-option">
+                            <input type="checkbox" id="type-jewelry" value="jewelry">
+                            <label for="type-jewelry">Jewelry</label>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="filter-group collapsed" id="priceFilter">
+                    <div class="filter-group-header" onclick="toggleFilterGroup('priceFilter')">
+                        <h4 class="filter-group-title">Price</h4>
+                        <i class="fas fa-minus filter-toggle"></i>
+                    </div>
+                    <div class="filter-options">
+                        <div class="filter-option">
+                            <input type="checkbox" id="price-all" value="all" checked>
+                            <label for="price-all">All</label>
+                        </div>
+                        <div class="filter-option">
+                            <input type="checkbox" id="price-0-3000" value="0-3000">
+                            <label for="price-0-3000">0-3000</label>
+                        </div>
+                        <div class="filter-option">
+                            <input type="checkbox" id="price-3000-6000" value="3000-6000">
+                            <label for="price-3000-6000">3000-6000</label>
+                        </div>
+                        <div class="filter-option">
+                            <input type="checkbox" id="price-6000-9000" value="6000-9000">
+                            <label for="price-6000-9000">6000-9000</label>
+                        </div>
+                        <div class="filter-option">
+                            <input type="checkbox" id="price-9000+" value="9000+">
+                            <label for="price-9000+">>9000</label>
+                        </div>
+                    </div>
+                </div>
+            </aside>
+
+            <!-- Products Section -->
+            <section class="products-section">
+                <div class="products-header">
+                    <div class="sort-dropdown">
+                        <select class="sort-select" id="sortSelect">
+                            <option value="featured">Sort By</option>
+                            <option value="price-low">Price: Low to High</option>
+                            <option value="price-high">Price: High to Low</option>
+                            <option value="newest">Newest First</option>
+                            <option value="rating">Most Popular</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="products-grid" id="productsGrid">
+                    <!-- Products will be dynamically loaded here -->
+                </div>
+            </section>
+        </div>
+    </div>
+
+    <script>
+        // Sample product data matching the image style
+        const products = [
+            // Women's Lehengas
+            {
+                id: 1,
+                title: "Silver Embroidered Lehenga Set",
+                category: "lehenga",
+                gender: "women",
+                price: 9999,
+                image: "https://imgs-aashniandco.gumlet.io/pub/media/catalog/product/cache/9306e52ccddca80c1fb471fb66a6193f/b/u/buy_silver_zardozi_embroidered_lehenga_set_by_matsya-matdec24d11489-_2_.jpg",
+                type: "LDS"
+            },
+            {
+                id: 2,
+                title: "Yellow Floral Lehenga",
+                category: "lehenga", 
+                gender: "women",
+                price: 7999,
+                image: "https://assets.panashindia.com/media/catalog/product/cache/1/image/9df78eab33525d08d6e5fb8d27136e95/1/9/1936lg01-2901.jpg",
+                type: "LDS"
+            },
+            {
+                id: 3,
+                title: "Rose Gold Bridal Lehenga",
+                category: "lehenga",
+                gender: "women", 
+                price: 13999,
+                image: "https://i.pinimg.com/736x/1f/7c/b5/1f7cb5267b00d1c0d3cba7bd3feedfc7.jpg",
+                type: "LDS"
+            },
+            {
+                id: 4,
+                title: "Emerald Green Silk Lehenga",
+                category: "lehenga",
+                gender: "women",
+                price: 11999,
+                image: "https://www.elahe.in/cdn/shop/files/65_eee9a1c4-09b6-48f1-884d-bd4260b2b887_2048x.png?v=1738332473", 
+                type: "LDS"
+            },
+            {
+                id: 5,
+                title: "Maroon Velvet Lehenga",
+                category: "lehenga",
+                gender: "women", 
+                price: 10999,
+                image: "https://www.lavanyathelabel.com/cdn/shop/files/SV-20231126-1087_00532362-ab45-4f7f-9052-40f54ea96277_1500x.jpg?v=1755064211",
+                type: "LDS"
+            },
+            {
+                id: 6,
+                title: "Navy Blue Designer Lehenga",
+                category: "lehenga",
+                gender: "women",
+                price: 12499,
+                image: "https://assets0.mirraw.com/images/11708681/image_zoom.jpeg?1690806777",
+                type: "LDS"
+            },
+            
+            // Women's Gowns
+            {
+                id: 7,
+                title: "Royal Blue Designer Gown",
+                category: "gown",
+                gender: "women",
+                price: 8999,
+                image: "https://i.pinimg.com/474x/e6/0b/2d/e60b2dfba67aca484ab791cb4a58d3cb.jpg",
+                type: "LDS"
+            },
+            {
+                id: 8,
+                title: "Classic Black Evening Gown",
+                category: "gown",
+                gender: "women",
+                price: 6999,
+                image: "https://cdn-appdata.seasonsindia.com/uploads/feature_images/2-1033801.jpg",
+                type: "LDS"
+            },
+            {
+                id: 9,
+                title: "Red Silk Ball Gown",
+                category: "gown",
+                gender: "women",
+                price: 9499,
+                image: "https://i.pinimg.com/736x/84/89/8f/84898fe8f09c17874eadc9cb92d99b8d.jpg",
+                type: "LDS"
+            },
+            {
+                id: 10,
+                title: "Champagne Satin Gown",
+                category: "gown",
+                gender: "women",
+                price: 7599,
+                image: "https://assets0.mirraw.com/images/10102603/3089-1_zoom.jpg?1648114769",
+                type: "LDS"
+            },
+
+            // Men's Sherwanis
+            {
+                id: 11,
+                title: "Golden Thread Sherwani",
+                category: "sherwani",
+                gender: "men",
+                price: 12999,
+                image: "https://assets.panashindia.com/media/catalog/product/cache/1/image/9df78eab33525d08d6e5fb8d27136e95/1/0/1097mw08-2608.jpg",
+                type: "LDS"
+            },
+            {
+                id: 12,
+                title: "Ivory Silk Sherwani",
+                category: "sherwani",
+                gender: "men",
+                price: 10999,
+                image: "https://shreeman.in/cdn/shop/files/1J8A8956.jpg?v=1695888954",
+                type: "LDS"
+            },
+            {
+                id: 13,
+                title: "Maroon Velvet Sherwani",
+                category: "sherwani",
+                gender: "men",
+                price: 11499,
+                image: "https://www.deepakperwani.com/images/thumbs/0000931_maroon-velvet-sherwani_1000.jpeg",
+                type: "LDS"
+            },
+            {
+                id: 14,
+                title: "Black Embroidered Sherwani",
+                category: "sherwani",
+                gender: "men",
+                price: 13499,
+                image: "https://getethnic.com/wp-content/uploads/2024/11/Family-Budget-Sherwani-48_2-1.webp",
+                type: "LDS"
+            },
+
+            // Men's Suits
+            {
+                id: 15,
+                title: "Classic Navy Blue Suit",
+                category: "suit",
+                gender: "men",
+                price: 8999,
+                image: "https://jadeblue.com/cdn/shop/products/hxkm_1.jpg?v=1685409980",
+                type: "LDS"
+            },
+            {
+                id: 16,
+                title: "Charcoal Grey Tuxedo",
+                category: "suit",
+                gender: "men",
+                price: 9999,
+                image: "https://imagescdn.louisphilippe.com/img/app/product/8/895807-10929724.jpg?auto=format&w=390",
+                type: "LDS"
+            },
+            {
+                id: 17,
+                title: "Black Velvet Blazer Set",
+                category: "suit",
+                gender: "men",
+                price: 7999,
+                image: "https://img.perniaspopupshop.com/catalog/product/j/a/JASH082418_1.jpg?impolicy=detailimageprod",
+                type: "LDS"
+            },
+
+            // Women's Jewelry
+            {
+                id: 18,
+                title: "Diamond Necklace Set",
+                category: "jewelry",
+                gender: "women",
+                price: 4999,
+                image: "https://jaipurgems.com/media/catalog/product/cache/5b79e1ec6963bdd765b2930d4c2cbe6f/d/n/dn-910197_de-910198.jpg",
+                type: "LDS"
+            },
+            {
+                id: 19,
+                title: "Pearl Choker Set",
+                category: "jewelry",
+                gender: "women",
+                price: 2999,
+                image: "https://jewelemarket.com/cdn/shop/files/12031793WH.jpg?v=1723629480&width=1000",
+                type: "LDS"
+            },
+            {
+                id: 20,
+                title: "Gold Temple Jewelry Set",
+                category: "jewelry",
+                gender: "women",
+                price: 6999,
+                image: "https://blingbag.co.in/cdn/shop/files/GoldenDurgayaiTempleJewellerySet-NewArrival_1.jpg?v=1753868374&width=1080",
+                type: "LDS"
+            },
+            {
+                id: 21,
+                title: "Emerald Statement Earrings",
+                category: "jewelry",
+                gender: "women",
+                price: 3499,
+                image: "https://www.cdnensemble.xyz/pub/media/catalog/product/cache/391a5e1abf666a8c41861a6cd6227bf9/2/9/29423tt31-2.jpg",
+                type: "LDS"
+            },
+
+            // Men's Jewelry
+            {
+                id: 22,
+                title: "Gold Chain & Bracelet Set",
+                category: "jewelry",
+                gender: "men",
+                price: 3999,
+                image: "https://images.meesho.com/images/products/271475649/amqvj_512.webp?width=512",
+                type: "LDS"
+            },
+            {
+                id: 23,
+                title: "Silver Watch & Cufflinks",
+                category: "jewelry",
+                gender: "men",
+                price: 2499,
+                image: "https://cdn.shopify.com/s/files/1/0624/5777/4285/t/3/assets/blog-luch-1680510315420_1000x.jpg?v=1680510317",
+                type: "LDS"
+            },
+            {
+                id: 24,
+                title: "Diamond Stud Earrings",
+                category: "jewelry",
+                gender: "men",
+                price: 1999,
+                image: "https://caratsutra.in/cdn/shop/products/princessbrilliantczstudearrings.jpg?v=1679157719",
+                type: "LDS"
+            },
+
+            // Women's Accessories
+            {
+                id: 25,
+                title: "Designer Clutch Purse",
+                category: "accessories",
+                gender: "women",
+                price: 1999,
+                image: "https://myhandicraftindia.com/wp-content/uploads/2024/08/a-2.jpg",
+                type: "LDS"
+            },
+            {
+                id: 26,
+                title: "Silk Scarf Collection",
+                category: "accessories",
+                gender: "women",
+                price: 999,
+                image: "https://assets.digitalcontent.marksandspencer.app/image/upload/w_600,h_780,q_auto,f_auto,e_sharpen/OD_01_T01_2046K_Y4_X_EC_1",
+                type: "LDS"
+            },
+            {
+                id: 27,
+                title: "Pearl Hair Accessories",
+                category: "accessories",
+                gender: "women",
+                price: 1299,
+                image: "https://images-cdn.ubuy.co.in/633ff64486059c6ad345e3ef-6-pieces-wedding-pearl-hair-pins-bridal.jpg",
+                type: "LDS"
+            },
+            {
+                id: 28,
+                title: "Designer Sunglasses",
+                category: "accessories",
+                gender: "women",
+                price: 799,
+                image: "https://hips.hearstapps.com/hmg-prod/images/doina-ciobanu-wearing-carrera-sunglasses-and-grey-jacket-news-photo-1678725640.jpg?crop=0.668xw:1.00xh;0.146xw,0&resize=1200:*",
+                type: "LDS"
+            },
+
+            // Men's Accessories
+            {
+                id: 29,
+                title: "Leather Dress Shoes",
+                category: "accessories",
+                gender: "men",
+                price: 2999,
+                image: "https://assets.myntassets.com/dpr_1.5,q_30,w_400,c_limit,fl_progressive/assets/images/2024/SEPTEMBER/3/paioXPum_7bbbdd2c194546c48db078ae975e880f.jpg",
+                type: "LDS"
+            },
+            {
+                id: 30,
+                title: "Silk Bow Tie Set",
+                category: "accessories",
+                gender: "men",
+                price: 899,
+                image: "https://5.imimg.com/data5/SELLER/Default/2022/5/ST/FK/LK/25677631/8163zczadel--500x500.jpg",
+                type: "LDS"
+            },
+            {
+                id: 31,
+                title: "Designer Pocket Square",
+                category: "accessories",
+                gender: "men",
+                price: 599,
+                image: "https://4.imimg.com/data4/BR/VU/MY-27868804/designer-pocket-squares-500x500.jpg",
+                type: "LDS"
+            },
+            {
+                id: 32,
+                title: "Luxury Belt Collection",
+                category: "accessories",
+                gender: "men",
+                price: 1499,
+                image: "https://jonasparamount.com/cdn/shop/products/WhatsAppImage2022-09-16at20.55.15.jpg?v=1676225070",
+                type: "LDS"
+            }
+        ];
+
+        let cart = []; // Always start with empty cart
+        let wishlist = [];
+        let filteredProducts = [...products];
+
+        // Initialize page
+        document.addEventListener('DOMContentLoaded', function() {
+            // Don't load cart from localStorage - always start fresh
+            // This ensures cart always starts from 0
+            
+            renderProducts();
+            updateCartCount();
+            setupEventListeners();
+        });
+
+        // Setup event listeners
+        function setupEventListeners() {
+            document.querySelectorAll('input[type="checkbox"]').forEach(input => {
+                input.addEventListener('change', applyFilters);
+            });
+
+            document.getElementById('sortSelect').addEventListener('change', sortProducts);
+        }
+
+        // Toggle filter group
+        function toggleFilterGroup(groupId) {
+            const group = document.getElementById(groupId);
+            group.classList.toggle('collapsed');
+        }
+
+        // Render products
+        function renderProducts() {
+            const productsGrid = document.getElementById('productsGrid');
+            productsGrid.innerHTML = '';
+
+            filteredProducts.forEach(product => {
+                const productCard = createProductCard(product);
+                productsGrid.appendChild(productCard);
+            });
+        }
+
+        // Create product card
+        function createProductCard(product) {
+            const card = document.createElement('div');
+            card.className = 'product-card';
+            
+            const isWishlisted = wishlist.includes(product.id);
+            
+            card.innerHTML = `
+                <div class="product-image">
+                    <img src="${product.image}" alt="${product.title}">
+                    <button class="wishlist-btn ${isWishlisted ? 'active' : ''}" onclick="toggleWishlist(${product.id})">
+                        <i class="fas fa-heart"></i>
+                    </button>
+                </div>
+                <div class="product-info">
+                    <div class="product-category">${product.type}</div>
+                    <h3 class="product-title">${product.title}</h3>
+                    <div class="product-pricing">
+                        <span class="rental-price">₹ ${product.price.toLocaleString()}.00</span>
+                    </div>
+                    <button class="rent-btn" onclick="addToCart(${product.id})">
+                        RENT NOW
+                    </button>
+                </div>
+            `;
+            
+            return card;
+        }
+
+        // Apply filters
+        function applyFilters() {
+            const selectedGenders = getSelectedValues('input[id^="gender-"]:checked');
+            const selectedTypes = getSelectedValues('input[id^="type-"]:checked');
+            const selectedPrices = getSelectedValues('input[id^="price-"]:checked');
+
+            filteredProducts = products.filter(product => {
+                // Gender filter
+                if (selectedGenders.length > 0 && !selectedGenders.includes('all') && !selectedGenders.includes(product.gender)) {
+                    return false;
+                }
+
+                // Type filter
+                if (selectedTypes.length > 0 && !selectedTypes.includes(product.category)) {
+                    return false;
+                }
+
+                // Price filter
+                if (selectedPrices.length > 0 && !selectedPrices.includes('all')) {
+                    const inPriceRange = selectedPrices.some(range => {
+                        if (range === '0-3000') return product.price <= 3000;
+                        if (range === '3000-6000') return product.price > 3000 && product.price <= 6000;
+                        if (range === '6000-9000') return product.price > 6000 && product.price <= 9000;
+                        if (range === '9000+') return product.price > 9000;
+                        return false;
+                    });
+                    if (!inPriceRange) return false;
+                }
+
+                return true;
+            });
+
+            sortProducts();
+        }
+
+        // Get selected filter values
+        function getSelectedValues(selector) {
+            return Array.from(document.querySelectorAll(selector)).map(input => input.value);
+        }
+
+        // Sort products
+        function sortProducts() {
+            const sortBy = document.getElementById('sortSelect').value;
+            
+            filteredProducts.sort((a, b) => {
+                switch (sortBy) {
+                    case 'price-low':
+                        return a.price - b.price;
+                    case 'price-high':
+                        return b.price - a.price;
+                    case 'newest':
+                        return b.id - a.id;
+                    case 'rating':
+                        return b.id - a.id; // placeholder for rating
+                    default:
+                        return 0;
+                }
+            });
+
+            renderProducts();
+        }
+
+        // Clear all filters
+        function clearAllFilters() {
+            document.querySelectorAll('input[type="checkbox"]').forEach(input => {
+                input.checked = input.id === 'gender-all' || input.id === 'price-all';
+            });
+            
+            document.getElementById('sortSelect').value = 'featured';
+            filteredProducts = [...products];
+            renderProducts();
+        }
+
+        // Add to cart
+        function addToCart(productId) {
+            const product = products.find(p => p.id === productId);
+            const existingItem = cart.find(item => item.id === productId);
+            
+            if (existingItem) {
+                showNotification('This item is already in your cart!');
+                return;
+            }
+            
+            cart.push({
+                id: product.id,
+                title: product.title,
+                price: product.price,
+                image: product.image
+            });
+            
+            // Save cart to localStorage
+            localStorage.setItem('cart', JSON.stringify(cart));
+            
+            updateCartCount();
+            showNotification('Added to cart!');
+        }
+
+        // Toggle wishlist
+        function toggleWishlist(productId) {
+            const index = wishlist.indexOf(productId);
+            
+            if (index > -1) {
+                wishlist.splice(index, 1);
+                showNotification('Removed from wishlist');
+            } else {
+                wishlist.push(productId);
+                showNotification('Added to wishlist');
+            }
+            
+            renderProducts();
+        }
+
+        // Update cart count
+        function updateCartCount() {
+            document.getElementById('cartCount').textContent = cart.length;
+        }
+
+        // Show notification
+        function showNotification(message) {
+            const notification = document.createElement('div');
+            notification.style.cssText = `
+                position: fixed;
+                top: 20px;
+                right: 20px;
+                background: var(--text);
+                color: white;
+                padding: 12px 20px;
+                border-radius: 4px;
+                box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+                z-index: 3000;
+                font-size: 0.9rem;
+                animation: slideIn 0.3s ease;
+            `;
+            notification.textContent = message;
+            
+            document.body.appendChild(notification);
+            
+            setTimeout(() => {
+                notification.style.animation = 'slideOut 0.3s ease forwards';
+                setTimeout(() => notification.remove(), 300);
+            }, 2500);
+        }
+
+        // Add CSS animations
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes slideIn {
+                from { transform: translateX(100%); opacity: 0; }
+                to { transform: translateX(0); opacity: 1; }
+            }
+            
+            @keyframes slideOut {
+                from { transform: translateX(0); opacity: 1; }
+                to { transform: translateX(100%); opacity: 0; }
+            }
+        `;
+        document.head.appendChild(style);
+    </script>
+</body>
+</html>

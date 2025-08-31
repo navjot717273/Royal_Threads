@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Login - Royal Threads</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    /* Animated diagonal gradient background */
+    body {
+      background: linear-gradient(-45deg, #fff7e6, #f1da87, #fff7e6, #f2d36e);
+      background-size: 400% 400%;
+      animation: gradientMove 12s ease infinite;
+    }
+
+    @keyframes gradientMove {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    /* Logo image styling */
+    .logo-img {
+      width: 60px;
+      height: 60px;
+      border-radius: 50%; /* circular */
+      object-fit: cover;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex items-center justify-center relative">
+
+  <!-- Logo at top-left -->
+  <a href="home.html" class="absolute top-6 left-6 flex items-center gap-3 text-xl font-bold text-[#1F2341]">
+    <img src="PHOTO-2025-08-31-11-15-45.jpg" alt="Royal Threads Logo" class="logo-img">
+    <span>Royal <span class="text-[#D4AF37]">Threads</span></span>
+  </a>
+
+  <!-- Login Card -->
+  <div class="w-full max-w-md bg-white/90 backdrop-blur-md shadow-2xl rounded-2xl p-8 border border-gray-100">
+  <h1 class="text-3xl font-extrabold text-center mb-6 tracking-wide">
+  <span class="text-[#1F2341]">Login to</span>
+  <span class="text-[#D4AF37]">Royal Threads</span>
+</h1>
+
+
+    <form class="space-y-5">
+      <div>
+        <label class="block text-sm font-medium text-gray-700 mb-1">Email Address</label>
+        <input type="email" placeholder="Enter your email"
+          class="w-full px-4 py-2 border rounded-lg shadow-sm focus:outline-none focus:ring-2 focus:ring-[#D4AF37] focus:border-[#D4AF37]" />
+      </div>
+
+      <div>
+        <label class="block text-sm font-medium text-gray-700 mb-1">Password</label>
+        <input type="password" placeholder="Enter your password"
+          class="w-full px-4 py-2 border rounded-lg shadow-sm focus:outline-none focus:ring-2 focus:ring-[#D4AF37] focus:border-[#D4AF37]" />
+      </div>
+
+      <div class="text-center text-sm">
+        <a href="forgotpass.html" class="text-[#1F2341] hover:text-[#E94F64] hover:underline">Forgot password?</a>
+      </div>
+
+      <button type="submit"
+        class="w-full py-3 rounded-lg font-semibold text-white bg-[#E94F64] hover:bg-[#d33f55] transition transform hover:scale-[1.02] shadow-lg">
+        Login
+      </button>
+    </form>
+
+    <p class="text-center text-sm text-gray-600 mt-6">
+      Don’t have an account?
+      <a href="signup.html" class="text-[#D4AF37] font-medium hover:underline">Sign up</a>
+    </p>
+  </div>
+</body>
+</html>
